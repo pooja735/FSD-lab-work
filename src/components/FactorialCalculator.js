@@ -29,17 +29,18 @@ function FactorialCalculator() {
   };
 
   return (
-    <div>
-      <h1>Factorial Calculator</h1>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', maxWidth: 560 }}>
+      <h2 style={{ marginTop: 0, marginBottom: '12px', textAlign: 'left' }}>Factorial Calculator</h2>
       <input
         type="number"
         value={number}
         onChange={(e) => setNumber(e.target.value)}
         placeholder="Enter a number"
+        style={{ width: '100%' }}
       />
-      <button onClick={handleCalculate}>Calculate Factorial</button>
+      <button onClick={handleCalculate} style={{ alignSelf: 'flex-start' }}>Calculate</button>
       {factorialResult !== null && (
-        <p>Factorial: {factorialResult}</p>
+        <p style={{ marginTop: '12px', fontWeight: 600 }}>Factorial: {factorialResult}</p>
       )}
     </div>
   );

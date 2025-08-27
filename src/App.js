@@ -68,57 +68,55 @@ const HomePage = () => {
   ];
 
   return (
-    <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-      <header style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <h1 style={{ fontSize: '2.5rem', color: '#333', marginBottom: '10px' }}>
-          🚀 React Lab Works Dashboard
+    <div style={{ padding: '24px', maxWidth: '1200px', margin: '0 0 0 0' }}>
+      <header style={{ textAlign: 'left', marginBottom: '24px' }}>
+        <h1 style={{ fontSize: '2.2rem', color: '#e5e7eb', marginBottom: '6px', letterSpacing: '-0.5px' }}>
+          ✨ React Lab Hub
         </h1>
-        <p style={{ fontSize: '1.1rem', color: '#666' }}>
-          Choose a component to explore its functionality
+        <p style={{ fontSize: '1rem', color: '#94a3b8' }}>
+          Pick a card to try each feature
         </p>
       </header>
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        gap: '20px',
-        marginBottom: '40px'
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+        gap: '22px',
+        marginBottom: '24px'
       }}>
         {components.map((component, index) => (
           <Link
             key={index}
             to={component.path}
-            style={{
-              textDecoration: 'none',
-              color: 'inherit'
-            }}
+            style={{ textDecoration: 'none', color: 'inherit' }}
           >
             <div style={{
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              borderRadius: '15px',
-              padding: '25px',
-              color: 'white',
-              textAlign: 'center',
-              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+              background: 'linear-gradient(180deg, rgba(17,24,39,0.9), rgba(15,23,42,0.92))',
+              borderRadius: '16px',
+              padding: '22px',
+              color: '#e5e7eb',
+              textAlign: 'left',
+              transition: 'transform 0.25s ease, box-shadow 0.25s ease',
               cursor: 'pointer',
-              boxShadow: '0 4px 15px rgba(0,0,0,0.1)'
+              border: '1px solid rgba(99,102,241,0.25)',
+              boxShadow: '0 18px 40px rgba(0,0,0,0.35)'
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'translateY(-5px)';
-              e.currentTarget.style.boxShadow = '0 8px 25px rgba(0,0,0,0.2)';
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 26px 56px rgba(99,102,241,0.25)';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+              e.currentTarget.style.boxShadow = '0 18px 40px rgba(0,0,0,0.35)';
             }}
           >
-            <div style={{ fontSize: '3rem', marginBottom: '15px' }}>
+            <div style={{ fontSize: '2rem', marginBottom: '10px' }}>
               {component.icon}
             </div>
-            <h3 style={{ margin: '0 0 10px 0', fontSize: '1.3rem' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.15rem', fontWeight: 600 }}>
               {component.name}
             </h3>
-            <p style={{ margin: 0, opacity: 0.9, fontSize: '0.95rem' }}>
+            <p style={{ margin: 0, opacity: 0.9, fontSize: '0.9rem', color: '#94a3b8' }}>
               {component.description}
             </p>
           </div>
@@ -127,12 +125,12 @@ const HomePage = () => {
       </div>
 
       <footer style={{
-        textAlign: 'center',
-        padding: '20px',
-        borderTop: '1px solid #eee',
-        color: '#666'
+        textAlign: 'left',
+        padding: '18px 0',
+        borderTop: '1px solid rgba(148,163,184,0.2)',
+        color: '#94a3b8'
       }}>
-        <p>Built with React Router • Click any card to explore!</p>
+        <p>Built with React Router • Dive into any card!</p>
       </footer>
     </div>
   );
@@ -141,39 +139,41 @@ const HomePage = () => {
 // Navigation Component
 const Navigation = () => {
   return (
-    <nav style={{
-      background: '#fff',
-      padding: '15px 20px',
-      boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
-      marginBottom: '20px',
-      position: 'sticky',
+    <aside style={{
+      position: 'fixed',
       top: 0,
-      zIndex: 100
+      left: 0,
+      height: '100vh',
+      width: '240px',
+      background: 'linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.95))',
+      borderRight: '1px solid rgba(99,102,241,0.25)',
+      padding: '20px 16px',
+      boxShadow: '0 0 40px rgba(0,0,0,0.35)',
+      zIndex: 200
     }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link to="/" style={{ textDecoration: 'none', color: '#333', fontSize: '1.2rem', fontWeight: 'bold' }}>
-          🏠 Home
-        </Link>
-        
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-          <Link to="/armstrong-checker" style={navLinkStyle}>Armstrong</Link>
-          <Link to="/natural-numbers" style={navLinkStyle}>Natural Numbers</Link>
-          <Link to="/factorial-calculator" style={navLinkStyle}>Factorial</Link>
-          <Link to="/greatest-of-three" style={navLinkStyle}>Greatest</Link>
-          <Link to="/ball-box-game" style={navLinkStyle}>Ball Box Game</Link>
-        </div>
-      </div>
-    </nav>
+      <Link to="/" style={{ textDecoration: 'none', color: '#e5e7eb', fontSize: '1.1rem', fontWeight: 700, letterSpacing: '-0.2px', display: 'block', marginBottom: '16px' }}>
+        ✨ Lab Hub
+      </Link>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <Link to="/armstrong-checker" style={navLinkStyle}>Armstrong</Link>
+        <Link to="/natural-numbers" style={navLinkStyle}>Natural Numbers</Link>
+        <Link to="/factorial-calculator" style={navLinkStyle}>Factorial</Link>
+        <Link to="/greatest-of-three" style={navLinkStyle}>Greatest</Link>
+        <Link to="/ball-box-game" style={navLinkStyle}>Ball Box Game</Link>
+      </nav>
+    </aside>
   );
 };
 
 const navLinkStyle = {
   textDecoration: 'none',
-  color: '#667eea',
-  fontSize: '0.95rem',
-  fontWeight: '500',
-  padding: '8px 12px',
-  borderRadius: '6px',
+  color: '#22d3ee',
+  fontSize: '0.98rem',
+  fontWeight: '600',
+  padding: '10px 12px',
+  borderRadius: '8px',
+  background: 'rgba(30,41,59,0.6)',
+  border: '1px solid rgba(99,102,241,0.25)',
   transition: 'all 0.2s ease'
 };
 
@@ -212,10 +212,10 @@ const PageWrapper = ({ children, title }) => {
 function App() {
   return (
     <Router>
-      <div className="App" style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)' }}>
+      <div className="App" style={{ minHeight: '100vh' }}>
         <Navigation />
-        
-        <Routes>
+        <div style={{ marginLeft: '240px', minHeight: '100vh', background: 'radial-gradient(800px 600px at 60% 20%, rgba(167,139,250,0.12), transparent 40%)' }}>
+          <Routes>
           {/* Home/Dashboard Route */}
           <Route path="/" element={<HomePage />} />
           
@@ -267,7 +267,8 @@ function App() {
           
           {/* Catch-all route - redirect to home */}
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          </Routes>
+        </div>
       </div>
     </Router>
   );

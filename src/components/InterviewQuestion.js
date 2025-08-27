@@ -45,47 +45,48 @@ function InterviewQuestion() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Ball Box Game</h2>
+    <div style={{ padding: "20px", display: 'flex', flexDirection: 'column', alignItems: 'stretch', maxWidth: 720 }}>
+      <h2 style={{ marginTop: 0, marginBottom: '12px', textAlign: 'left' }}>Ball Box Game</h2>
 
 
-      <div>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
         <input
           type="number"
           placeholder="Enter initial value"
           value={value}
           onChange={(e) => setValue(Number(e.target.value))}
+          style={{ flex: '1 1 240px' }}
         />
         <button onClick={AutoFiller}>Fill Boxes</button>
       </div>
 
       {/* Display */}
-      <div style={{ display: "flex", marginTop: "20px", gap: "20px" }}>
-        <div style={{ padding: "10px", background: "violet", color: "white" }}>
+      <div style={{ display: "grid", gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginTop: "20px", gap: "16px", width: '100%' }}>
+        <div style={{ padding: "12px", background: "violet", color: "white", borderRadius: '10px' }}>
           <h3>Box A</h3>
           <p>{boxA} Violet balls</p>
         </div>
-        <div style={{ padding: "10px", background: "orange", color: "white" }}>
+        <div style={{ padding: "12px", background: "orange", color: "white", borderRadius: '10px' }}>
           <h3>Box B</h3>
           <p>{boxB} Orange balls</p>
         </div>
-        <div style={{ padding: "10px", background: "green", color: "white" }}>
+        <div style={{ padding: "12px", background: "green", color: "white", borderRadius: '10px' }}>
           <h3>Box C</h3>
           <p>{boxC} Green balls</p>
         </div>
-        <div style={{ padding: "10px", background: "white", border: "1px solid black" }}>
+        <div style={{ padding: "12px", background: "white", border: "1px solid #e2e8f0", borderRadius: '10px' }}>
           <h3>Box D</h3>
           <p>{boxD} White balls</p>
         </div>
       </div>
 
 
-      <div style={{ marginTop: "20px" }}>
+      <div style={{ marginTop: "20px", display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
         <button onClick={choice1Handler}>Choice 1: Double All</button>
-        <button onClick={choice2Handler} style={{ marginLeft: "10px" }}>
+        <button onClick={choice2Handler}>
           Choice 2: Push A+B+C into D
         </button>
-        <button onClick={choice3Handler} style={{ marginLeft: "10px" }}>
+        <button onClick={choice3Handler}>
           Choice 3: Odd → Even
         </button>
       </div>

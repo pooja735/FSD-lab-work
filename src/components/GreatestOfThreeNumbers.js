@@ -30,33 +30,33 @@ function GreatestOfThreeNumbers() {
   };
 
   return (
-    <div>
-      <h2>Greatest of all three numbers</h2>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', maxWidth: 560 }}>
+      <h2 style={{ marginTop: 0, marginBottom: '12px', textAlign: 'left' }}>Greatest of Three Numbers</h2>
       <input
         type="number"
         value={number1}
         onChange={(e) => setNumber1(e.target.value)}
-        placeholder="Enter a number1"
+        placeholder="Enter number 1"
+        style={{ width: '100%' }}
       />
       <input
         type="number"
         value={number2}
         onChange={(e) => setNumber2(e.target.value)}
-        placeholder="Enter a number2"
+        placeholder="Enter number 2"
+        style={{ width: '100%' }}
       />
       <input
         type="number"
         value={number3}
         onChange={(e) => setNumber3(e.target.value)}
-        placeholder="Enter a number3"
+        placeholder="Enter number 3"
+        style={{ width: '100%' }}
       />
-      <button onClick={checkGreatest}>Check</button>
-
-    
-        <p>
-            {greatest !== null ? `Greatest number is: ${greatest}` : ''}
-          {/* {number} is {isArmstrong ? 'an Armstrong number' : 'not an Armstrong number'}. */}
-        </p>
+      <button onClick={checkGreatest} style={{ alignSelf: 'flex-start' }}>Check</button>
+      <p style={{ marginTop: '12px', fontWeight: 600 }}>
+        {greatest !== null ? `Greatest number is: ${greatest}` : ''}
+      </p>
 
     </div>
   );

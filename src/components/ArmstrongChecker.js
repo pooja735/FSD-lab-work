@@ -1,48 +1,50 @@
-import React, { useState } from 'react';
+// ...existing code...
+import React, { useState, useEffect } from "react";
 
 function ArmstrongChecker() {
-  const [number, setNumber] = useState('');
+  const [number, setNumber] = useState("");
   const [isArmstrong, setIsArmstrong] = useState(null);
 
+  useEffect(() => {
+    setIsArmstrong(null); // Reset result when number changes
+  }, [number]);
+
   const checkArmstrong = () => {
-    const num = parseInt(number);
-
-    if (isNaN(num) || num < 0) {
-      setIsArmstrong(null); // Reset if input is invalid
-      return;
-    }
-
-    const numStr = num.toString();
-    const numDigits = numStr.length;
+    const num = parseInt(number, 10);
+    const digits = number.length;
     let sum = 0;
-
-    for (let i = 0; i < numDigits; i++) {
-      const digit = parseInt(numStr[i]);
-      sum += Math.pow(digit, numDigits);
+    let temp = num;
+    while (temp > 0) {
+      sum += Math.pow(temp % 10, digits);
+      temp = Math.floor(temp / 10);
     }
-
     setIsArmstrong(sum === num);
   };
 
+  const handleInputChange = (e) => {
+    setNumber(e.target.value);
+  };
+
   return (
-    <div>
-      <h2>Armstrong Number Checker</h2>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', maxWidth: 560 }}>
+      <h2 style={{ marginTop: 0, marginBottom: '12px', textAlign: 'left' }}>Armstrong Checker</h2>
       <input
         type="number"
         value={number}
-        onChange={(e) => setNumber(e.target.value)}
+        onChange={handleInputChange}
         placeholder="Enter a number"
+        style={{ width: '100%' }}
       />
-      <button onClick={checkArmstrong}>Check</button>
-
+      <button onClick={checkArmstrong} style={{ alignSelf: 'flex-start' }}>Check</button>
       {isArmstrong !== null && (
-        <p>
-          {number} is {isArmstrong ? 'an Armstrong number' : 'not an Armstrong number'}.
-        </p>
+        <div style={{ marginTop: '12px', fontWeight: 600 }}>
+          {isArmstrong
+            ? `${number} is an Armstrong number!`
+            : `${number} is not an Armstrong number.`}
+        </div>
       )}
     </div>
   );
 }
 
 export default ArmstrongChecker;
-
